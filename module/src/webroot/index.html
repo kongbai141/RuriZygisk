@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RuriZygisk NS-EL2</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--surface, #141218);
+      color: var(--onSurface, #e6e0e9);
+    }
+    .card {
+      background: var(--surfaceContainer, #211f26);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    h2 { margin: 0 0 6px; font-size: 18px; color: var(--primaryColor, #ffb1c8); }
+    p { margin: 4px 0; font-size: 13px; opacity: 0.86; }
+    pre {
+      margin: 10px 0 0;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(0,0,0,0.25);
+      font-size: 12px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>RuriZygisk (NS-EL2)</h2>
+    <p>Zygisk v4 Runtime Module integrated with RuriHV ARMv9 NS-EL2 Hypervisor</p>
+    <pre id="out">Querying NS-EL2 telemetry...</pre>
+  </div>
+  <script>
+    function refresh() {
+      if (!window.rurihv) {
+        document.getElementById('out').textContent = 'window.rurihv bridge not attached';
+        return;
+      }
+      const modId = window.rurihv.currentModuleEl2Id();
+      const core = window.rurihv.coreInfoJson();
+      const rpc = modId > 0 ? window.rurihv.modCallJson(modId, 1, '0x0') : '{"status":"not_loaded"}';
+      document.getElementById('out').textContent =
+        'EL2 Module ID: ' + modId + '\nRPC Status: ' + rpc + '\nCore Info: ' + core;
+    }
+    refresh();
+  </script>
+</body>
+</html>

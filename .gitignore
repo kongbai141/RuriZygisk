@@ -1,0 +1,11 @@
+.gradle
+.kotlin
+.idea
+.cxx
+build
+out
+el2/build
+*.ko
+local.properties
+Cargo.lock
+zygiskd/target

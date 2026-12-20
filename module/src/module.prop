@@ -1,0 +1,9 @@
+id=${moduleId}
+name=${moduleName}
+version=${versionName}
+versionCode=${versionCode}
+author=kongbai141
+description=RuriHV NS-EL2 Zygisk v4 Runtime Module (Android 8.1 ~ 17, ARMv9 BTI).
+el2Module=el2/ruri_zygisk.ko
+webui=true
+updateJson=${updateJson}
